@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-135429-BCD9-KriesellConjectureOnEdgeDisjointSteinerTrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "04bff2bab438d0dfacd35985884b0ba0e7d9843d03490243f2768d42de29d7dd",
+      "source": {
+        "revision": "86bacc405461d30e20dc453d606c3d84fd18a0fe",
+        "path": "README.md",
+        "sha256": "d5ac51e3ce02c673d2695c9d7d6ac405557305aa26f92db5c5fc4fbe66ae1685",
+        "authors": [
+          "Matthias Kriesell"
+        ],
+        "locator": "Open Problem Garden 56233, Conjecture",
+        "prior_credit": "Matthias Kriesell posed the conjecture in his 2003 paper. Jon Noel posted this formulation. The finite graph and nonempty terminal conventions follow @LAPRAI’s Open Math Agents statement. Here the paths are compared by edge sets and only distinct terminal pairs are tested."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple graph, $T$ a nonempty subset of its vertices and $k$ a nonnegative integer. Suppose every pair of distinct vertices of $T$ is joined in $G$ by $2k$ pairwise edge-disjoint paths. Must $G$ contain $k$ pairwise edge-disjoint trees, each containing every vertex of $T$?",
+          "title": "Kriesell’s conjecture on edge-disjoint Steiner trees",
+          "value": "The spanning tree theorem handles the case where every vertex is a terminal. Here only terminal pairs have guaranteed connectivity, and all the trees must reach the entire terminal set at once."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有限简单图，$T$ 是非空顶点子集，$k$ 是非负整数。若 $T$ 中任意两个不同顶点之间都有 $2k$ 条两两不共边的路径，$G$ 中是否一定有 $k$ 棵两两不共边的树，每棵树都包含 $T$ 中的全部顶点？",
+          "title": "Kriesell 关于边不交斯坦纳树的猜想",
+          "value": "当所有顶点都是终端时，生成树打包定理已经给出结论。这里仅保证终端之间有足够多的路径，却要求每棵树同时连通全部终端。"
+        }
+      }
+    }
+  }
 }
