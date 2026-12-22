@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty graph has no nonempty terminal subset. Disconnected graphs are harmless: for k positive and two distinct terminals, the path hypothesis puts all terminals in the same component; k zero has an empty indexed family.",
+      "clause": "graph",
+      "conclusion": "Any family of trees found in the simple subdivided graph yields edge-disjoint trees in the original graph after pruning and suppressing the subdivision vertices, so this graph model retains the packing conclusion.",
+      "definitions": "SimpleGraph models finite undirected loopless simple graphs. The standard multigraph formulation reduces to this model by subdividing each original edge once and pruning nonterminal subdivision leaves before suppressing the new vertices.",
+      "dependencies": "The construction uses the finite Fintype domain and Mathlib SimpleGraph. The exact Lean source compiled under trust zero with warnings as errors.",
+      "hypotheses": "The finite restriction is the standard problem, confirmed by Aurichi, Magalhães Júnior and Monteiro, page 1, and their finite Conjecture 1.1. For nontrivial terminals and positive k, terminal connectivity confines the relevant vertices to one component.",
+      "nonvacuity": "A triangle is a finite simple graph with two edge-disjoint paths between any two specified distinct vertices and supplies a concrete k equal to one instance.",
+      "quantifiers": "The outer universal quantifier ranges over every finite vertex type V with Fintype and every SimpleGraph G on it; no fixed order or density is imposed.",
+      "scope_and_credit": "The OPG main statement is attributed to Matthias Kriesell and posted by Jon Noel. The finite simple graph convention follows the independently inspected cited OMA source and the modern paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton T admits a zero-edge tree on its one vertex. An empty T is not a genuine Steiner demand; when G has a vertex, a singleton tree satisfies the analogous empty demand. The only problematic case is an empty ambient graph and positive k.",
+      "clause": "terminals",
+      "conclusion": "All requested terminal vertices must be present in every subgraph in the final family, but additional vertices are permitted.",
+      "definitions": "Set V expresses a vertex subset without requiring an induced subgraph. T.Nonempty expresses that the terminal demand has at least one vertex.",
+      "dependencies": "The subset and nonemptiness predicates are Mathlib Set operations; the independently checked citedEncoding makes the same nonempty assumption.",
+      "hypotheses": "The nonempty condition removes the degenerate empty-demand case on an empty graph; the cited OMA encoding imposes the same condition. Standard nontrivial terminal sets are entirely included.",
+      "nonvacuity": "For T consisting of two vertices of a triangle, the paths condition is nonvacuous and the direct edge forms a Steiner tree.",
+      "quantifiers": "The variable T is an arbitrary subset of the vertex type, universally quantified independently of k or G.",
+      "scope_and_credit": "The source OPG notation is T subset of the vertex set of G, and the cited OMA encoding explicitly discusses this boundary convention and the original author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For u equal to v, the nil walk is a path and has an empty edge set; all indexed copies satisfy pairwise edge disjointness. I checked the exact equivalence of the two quantifier styles in Lean.",
+      "clause": "pairs",
+      "conclusion": "The conclusion is a simultaneous packing for all terminals, independent of which witnesses satisfy the pairwise path assumptions.",
+      "definitions": "The membership hypotheses mean u and v are terminal vertices. The condition u not equal to v removes only the diagonal pair.",
+      "dependencies": "My exact_encoding_equiv theorem proves equivalence to the cited OMA all-pairs condition, including the diagonal case, using only standard Lean axioms.",
+      "hypotheses": "Paths are existentially chosen separately for every pair; no common set of routes is requested. Allowing diagonal pairs would add a trivial family of zero-step walks with empty edge lists.",
+      "nonvacuity": "For two different triangle vertices, the direct edge and the two-edge path through the third vertex witness the pair demand at k equal to one.",
+      "quantifiers": "The hypothesis quantifies universally over each ordered pair of distinct vertices u and v of T. Ordering adds no restriction in an undirected graph because paths can be reversed.",
+      "scope_and_credit": "The quote says any pair of vertices of T. Distinct pairs express that ordinary connectivity demand, while diagonal pairs can be restored without restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k zero the path family and tree family are both empty and the conditions hold vacuously; the original positive-k conjecture and its zero extension are equivalent.",
+      "clause": "count",
+      "conclusion": "The conclusion asks for exactly k indexed trees, so a packing of at least k trees is sufficient by choosing k of them.",
+      "definitions": "Fin m has exactly m indices. Since the walks for different indices are edge-disjoint and have distinct endpoints, they cannot duplicate a nonempty path.",
+      "dependencies": "Fin and natural multiplication are standard definitions. The target elaborated and independently compiled with the frozen Mathlib revision.",
+      "hypotheses": "The pairwise conditions impose no additional multiplicative bound or cut condition beyond having 2k disjoint paths in the ambient graph.",
+      "nonvacuity": "For k equal to one, the triangle example has two paths. For k equal to two, the two left vertices of complete bipartite K(2,4) have four length-two paths through distinct common neighbors.",
+      "quantifiers": "For every natural k, TerminalPaths receives exactly the product 2 times k as its index cardinality.",
+      "scope_and_credit": "The source states 2k paths and k trees explicitly. The modern finite conjecture uses 2k-edge-connectivity of the terminal subset, and the stronger five times k plus four paper is separate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With distinct endpoints each path has at least one edge. With equal endpoints the nil walk restores the cited OMA premise. These boundary cases do not impose a false additional demand.",
+      "clause": "paths",
+      "conclusion": "The tree packing conclusion may likewise use nonterminal Steiner vertices, so paths spanning outside terminals are correctly admitted.",
+      "definitions": "A Walk follows graph adjacency at every step, and IsPath excludes repeated vertices. The endpoints are fixed by its dependent type.",
+      "dependencies": "Mathlib defines SimpleGraph.Walk, Walk.IsPath and Walk.edgeSet; both target and cited-path equivalence typecheck with the pinned toolchain.",
+      "hypotheses": "Paths may pass through nonterminal vertices; no predicate confines them to T. This preserves the source paths in G rather than paths of an induced terminal graph.",
+      "nonvacuity": "In a triangle one path is an edge and one is a two-edge path through the third vertex, showing the distinction between a path and an induced terminal edge.",
+      "quantifiers": "For each distinct terminal pair, there exists a function on Fin m with values in G.Walk u v, and the IsPath predicate is required for each value.",
+      "scope_and_credit": "The Garden quote uses paths from u to v in G; the cited OMA formulation uses the identical walk type and IsPath predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two triangle paths are disjoint even though they share terminal endpoints. A repeated nonempty path would fail disjointness, while a repeated empty diagonal path is harmless.",
+      "clause": "edges",
+      "conclusion": "The final tree edge sets are compared with the same disjointness convention in the ambient graph.",
+      "definitions": "The edge set is the set of unordered pairs occurring in the walk edge list. Disjoint edge sets and List.Disjoint edge lists express identical absence of shared actual graph edges.",
+      "dependencies": "I compiled the lemma edgeSet_disjoint_iff from Walk.edgeSet and List.Disjoint, and the final exact_encoding_equiv uses only propext, Classical.choice, and Quot.sound.",
+      "hypotheses": "Shared internal vertices do not violate the hypothesis, and opposite orientations of the same undirected edge are still the same Sym2 edge.",
+      "nonvacuity": "The four length-two paths between the two distinguished vertices in K(2,4) have disjoint edges although they share endpoints.",
+      "quantifiers": "Pairwise quantifies over distinct path indices i and j, requiring Disjoint of the corresponding edge sets.",
+      "scope_and_credit": "The OPG uses edge-disjoint rather than vertex-disjoint paths; the cited OMA code uses edge lists, which I independently verified is equivalent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k zero the index type is empty; for a singleton terminal any selected zero-edge tree is a tree on one vertex. For two or more terminals the trees must have nonempty edge sets.",
+      "clause": "trees",
+      "conclusion": "The function supplies k trees in the ambient graph, with IsTree and containment checked separately for each index and pairwise edge disjointness checked globally.",
+      "definitions": "A Mathlib SimpleGraph.Subgraph stores a vertex set and actual subgraph adjacency, and its coe graph has precisely the selected vertices and edges.",
+      "dependencies": "Mathlib Subgraph, Subgraph.coe and SimpleGraph.IsTree are the graph data types required by the statement. The exact target compiled successfully.",
+      "hypotheses": "No spanning requirement on all of G is imposed. Steiner trees may contain arbitrary nonterminal vertices to connect the terminals.",
+      "nonvacuity": "For k equal to one in a triangle with two terminals, the subgraph consisting of the direct terminal edge and its two endpoints satisfies the tree and containment requirements.",
+      "quantifiers": "The output existentially quantifies a function t on Fin k, whose values are subgraphs of the same original graph G.",
+      "scope_and_credit": "Definition 1.3 of the modern Aurichi et al. paper calls any tree containing the prescribed vertex subset an S-Steiner tree, matching this encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton terminal is contained in a singleton tree. If T equals all ambient vertices, the requirement is the usual spanning-tree packing subcase noted in the publication.",
+      "clause": "span",
+      "conclusion": "Every tree contains all terminals, rather than just a separate pair or individual terminal; this is exactly the essential strengthening of pairwise terminal connectivity.",
+      "definitions": "The subset constraint does not require equality, so it captures trees that include intermediate Steiner vertices. IsTree expresses connectedness and acyclicity.",
+      "dependencies": "The IsTree constructor and Set subset relation come from Mathlib; the cited OMA theorem places the same two conditions in reversed conjunction order, matched by the local equivalence proof.",
+      "hypotheses": "Additional nonterminal vertices are allowed freely and trees need not span vertices of G outside the terminal demand.",
+      "nonvacuity": "For the K(2,4) example, two selected length-two paths provide two trees containing both terminals while omitting other common neighbors.",
+      "quantifiers": "For every index i, containment T subset of the selected vertex set and IsTree of the selected graph are required simultaneously.",
+      "scope_and_credit": "The original page says each tree contains T, and the cited modern definition expressly agrees. The Nash-Williams and Tutte theorem is the T equal to the vertex set of G special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k one there are no distinct tree pairs. For a singleton terminal, edge-empty trees can be indexed without violating disjointness, consistent with the usual nontrivial terminal convention.",
+      "clause": "disjoint",
+      "conclusion": "The output is a genuine edge-disjoint packing of k Steiner trees. Identical nonempty trees cannot satisfy the condition for different indices.",
+      "definitions": "Subgraph.edgeSet contains unordered ambient edges, so comparison is meaningful even when the selected vertex sets are different.",
+      "dependencies": "Mathlib Disjoint and Subgraph.edgeSet express the same tree disjointness as the pinned cited encoding, verified by exact_encoding_equiv with standard axioms.",
+      "hypotheses": "The subgraphs may share terminal or intermediate vertices; no induced-subgraph or vertex-disjoint condition has been added.",
+      "nonvacuity": "The four length-two paths in K(2,4) permit choosing two paths as trees that share the terminals but have no common edges.",
+      "quantifiers": "Pairwise over Fin k requires that for every two different tree indices the selected ambient edge sets are disjoint.",
+      "scope_and_credit": "This is the exact final clause of the OPG statement. The stronger sufficient bounds in DeVos et al. are related results and do not solve the submitted general conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "38f77c7986c7d04174ae03be960fbe3866c6e0eb6a5c2d5cbc057b455cd83198",
+  "repository": "lean4human/L4H-20261222-135429-BCD9-KriesellConjectureOnEdgeDisjointSteinerTrees",
+  "reviewer_operation": "site-review-Yn0EdjwAbkIqoay4gmYQUAbtIwUxG716RLXrtG8o8DA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete source body is a single Steiner-tree packing conjecture, with the original author, original posting and bibliographic context preserved. All parts of its universal graph, terminal, and connectivity assumptions and its existential packing conclusion have separate clause checks. The finite graph restriction is the standard conjecture and subdividing each multigraph edge once supplies the reduction to simple graphs. Nonempty terminals avoid the degenerate empty-graph case, while restricting paths to distinct terminals is equivalent to allowing all pairs by using nil paths on the diagonal. I independently proved equivalence to the previously cited OMA path-list encoding in Lean, checked every assigned clause and both language fields, verified hashes and compiled the exact Lean target without unresolved errors.",
+  "source_digest": "d5ac51e3ce02c673d2695c9d7d6ac405557305aa26f92db5c5fc4fbe66ae1685",
+  "target_id": "proposition"
+}
