@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "04bff2bab438d0dfacd35985884b0ba0e7d9843d03490243f2768d42de29d7dd",
-      "source": {
-        "revision": "86bacc405461d30e20dc453d606c3d84fd18a0fe",
-        "path": "README.md",
-        "sha256": "d5ac51e3ce02c673d2695c9d7d6ac405557305aa26f92db5c5fc4fbe66ae1685",
-        "authors": [
-          "Matthias Kriesell"
-        ],
-        "locator": "Open Problem Garden 56233, Conjecture",
-        "prior_credit": "Matthias Kriesell posed the conjecture in his 2003 paper. Jon Noel posted this formulation. The finite graph and nonempty terminal conventions follow @LAPRAI’s Open Math Agents statement. Here the paths are compared by edge sets and only distinct terminal pairs are tested."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite simple graph, $T$ a nonempty subset of its vertices and $k$ a nonnegative integer. Suppose every pair of distinct vertices of $T$ is joined in $G$ by $2k$ pairwise edge-disjoint paths. Must $G$ contain $k$ pairwise edge-disjoint trees, each containing every vertex of $T$?",
@@ -35,7 +23,43 @@
           "title": "Kriesell 关于边不交斯坦纳树的猜想",
           "value": "当所有顶点都是终端时，生成树打包定理已经给出结论。这里仅保证终端之间有足够多的路径，却要求每棵树同时连通全部终端。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "For zero trees the indexed families are empty. A singleton terminal set allows the same edgeless one-vertex tree at each index. Requiring a terminal rules out the empty ambient graph with no tree. This follows the cited nonempty-terminal convention. The full vertex set is allowed.",
+        "correspondence": {
+          "conclusion": "One family indexed by Fin k consists of trees each containing T. Any two different indices give disjoint edge sets.",
+          "correspondence": "The path family is chosen inside the quantifiers over distinct terminals. Trivial paths would handle equal endpoints. The tree family is chosen once for the whole terminal set. Pairwise disjointness is tested on undirected edges of the ambient graph in both families.",
+          "definitions": "A path is a walk without repeated vertices. Its edge set uses unordered pairs. A subgraph is a tree when the graph on its own vertex subtype is connected and acyclic.",
+          "hypotheses": "Paths may use vertices outside $T$. Choose the paths separately for each pair. The trees are subgraphs of $G$ and may share vertices, including vertices outside $T$. Only their edges must be disjoint.",
+          "reviewer": "site-review-Yn0EdjwAbkIqoay4gmYQUAbtIwUxG716RLXrtG8o8DA",
+          "scope": "Finite graphs only. For positive k all terminals lie in one component, so the connected formulation in Conjecture 1.1 is equivalent. Parallel edges can be subdivided individually as in the cited statement. Trimming nonterminal leaves and suppressing subdivision vertices recovers a packing in the original graph.",
+          "source_statement": "Let $G$ be a finite simple graph, $T$ a nonempty subset of its vertices and $k$ a nonnegative integer. Suppose every pair of distinct vertices of $T$ is joined in $G$ by $2k$ pairwise edge-disjoint paths. Must $G$ contain $k$ pairwise edge-disjoint trees, each containing every vertex of $T$?"
+        },
+        "dependencies": "Mathlib SimpleGraph.Acyclic, Walk.IsPath, edgeSet, Subgraph.coe.IsTree and Pairwise. TerminalPaths records the local hypothesis.",
+        "domains": "Finite undirected simple graphs, a nonempty terminal set and a natural number k. Vertices outside the terminal set need not be connected.",
+        "evidence": {
+          "audit_sha256": "76b0150c74af55816ec292c9a3a1a57af30a729a0e6a0667de06b7ddd945e8d2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "38f77c7986c7d04174ae03be960fbe3866c6e0eb6a5c2d5cbc057b455cd83198"
+        },
+        "nonvacuity": "In a cycle with three marked vertices, each pair has two edge-disjoint paths along opposite arcs. The conclusion for one tree requires a single connected acyclic subgraph through all three.",
+        "preparer": "site-publication-86bacc405461d30e20dc453d606c3d84fd18a0fe",
+        "reviewer": "site-review-Yn0EdjwAbkIqoay4gmYQUAbtIwUxG716RLXrtG8o8DA",
+        "source_sha256": "d5ac51e3ce02c673d2695c9d7d6ac405557305aa26f92db5c5fc4fbe66ae1685",
+        "target_digest": "04bff2bab438d0dfacd35985884b0ba0e7d9843d03490243f2768d42de29d7dd"
+      },
+      "source": {
+        "authors": [
+          "Matthias Kriesell"
+        ],
+        "locator": "Open Problem Garden 56233, Conjecture",
+        "path": "README.md",
+        "prior_credit": "Matthias Kriesell posed the conjecture in his 2003 paper. Jon Noel posted this formulation. The finite graph and nonempty terminal conventions follow @LAPRAI’s Open Math Agents statement. Here the paths are compared by edge sets and only distinct terminal pairs are tested.",
+        "revision": "86bacc405461d30e20dc453d606c3d84fd18a0fe",
+        "sha256": "d5ac51e3ce02c673d2695c9d7d6ac405557305aa26f92db5c5fc4fbe66ae1685"
+      },
+      "state": "ready",
+      "target_digest": "04bff2bab438d0dfacd35985884b0ba0e7d9843d03490243f2768d42de29d7dd"
     }
   }
 }
